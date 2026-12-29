@@ -1,0 +1,6 @@
+﻿import { Radio, ShieldAlert } from "lucide-react";
+
+export default function ThreatFeed({ scans }) {
+  const threats = scans.filter((scan) => scan.prediction === "Phishing").slice(0, 4);
+  return <section className="rounded-2xl border border-white/8 bg-slate-900/75 p-5 shadow-xl shadow-slate-950/20"><div className="mb-5 flex items-center justify-between"><div><p className="text-xs font-semibold uppercase tracking-[0.18em] text-rose-300">Priority signals</p><h2 className="mt-1 text-lg font-semibold text-white">Threat feed</h2></div><Radio size={19} className="animate-pulse text-rose-300" /></div><div className="space-y-3">{threats.map((threat) => <article key={threat.id} className="rounded-xl border border-rose-400/15 bg-rose-400/5 p-3"><div className="flex items-center gap-2 text-sm font-medium text-rose-200"><ShieldAlert size={16} /> {threat.risk_level || "High"} risk {threat.scan_type} detection</div><p className="mt-2 truncate text-xs text-slate-400">{threat.input || "Suspicious content detected"}</p></article>)}{!threats.length && <div className="rounded-xl border border-emerald-400/15 bg-emerald-400/5 p-5 text-sm text-emerald-200">No active phishing detections. Your environment is clear.</div>}</div></section>;
+}

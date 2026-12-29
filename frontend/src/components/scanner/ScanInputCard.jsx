@@ -1,0 +1,6 @@
+﻿import { motion } from "framer-motion";
+import { ScanSearch } from "lucide-react";
+
+export default function ScanInputCard({ title, description, icon: Icon, onSubmit, loading, children, submitLabel }) {
+  return <motion.section initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="relative overflow-hidden rounded-2xl border border-white/10 bg-slate-900/80 p-5 shadow-2xl shadow-slate-950/30 sm:p-7"><div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-cyan-400/70 to-transparent" /><div className="mb-6 flex items-start gap-4"><span className="rounded-xl border border-cyan-300/20 bg-cyan-400/10 p-3 text-cyan-300"><Icon size={23} /></span><div><p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-400">AI threat analysis</p><h1 className="mt-1 text-2xl font-bold text-white sm:text-3xl">{title}</h1><p className="mt-2 text-sm text-slate-400">{description}</p></div></div><form onSubmit={onSubmit} className="space-y-5">{children}<button disabled={loading} type="submit" className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-cyan-400 px-5 py-3 font-semibold text-slate-950 transition hover:bg-cyan-300 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"><ScanSearch size={18} />{loading ? "Analyzing threat signals…" : submitLabel}</button></form></motion.section>;
+}

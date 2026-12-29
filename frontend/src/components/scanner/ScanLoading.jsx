@@ -1,0 +1,5 @@
+﻿import { motion } from "framer-motion";
+
+export default function ScanLoading() {
+  return <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="mt-6 overflow-hidden rounded-2xl border border-cyan-400/15 bg-slate-900/75 p-6"><div className="mb-6 flex items-center gap-3"><span className="relative flex h-9 w-9"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400/30" /><span className="relative inline-flex h-9 w-9 rounded-full bg-cyan-400/30" /></span><div><p className="font-semibold text-white">Scanning for threat indicators</p><p className="text-sm text-slate-400">Evaluating intelligence, content, and risk signals.</p></div></div><div className="h-2 overflow-hidden rounded-full bg-slate-800"><motion.div initial={{ x: "-100%" }} animate={{ x: "100%" }} transition={{ duration: 1.2, repeat: Infinity, ease: "easeInOut" }} className="h-full w-1/2 rounded-full bg-gradient-to-r from-transparent via-cyan-300 to-transparent" /></div><div className="mt-6 grid gap-4 md:grid-cols-3">{[1, 2, 3].map((item) => <div key={item} className="h-28 animate-pulse rounded-xl bg-slate-800/70" />)}</div></motion.section>;
+}
