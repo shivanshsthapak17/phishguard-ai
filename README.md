@@ -372,7 +372,7 @@ This project is licensed under the MIT License.
 
 # 👨‍💻 Author
 
-**Puranjay Saraswat**
+**Shivansh Sthapak**
 
 B.Tech Computer Science Engineering (AI/ML)
 
